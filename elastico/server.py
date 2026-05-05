@@ -70,7 +70,7 @@ class Server:
                 log.error("fatal error running server function -- "
                     "message=%r error_count=%r, args=%r", e, error_count, e.args[1:], exc_info=1)
 
-                errors_max = self.get_value('serve.errors_max')
+                errors_max = self.get_value('serve.error_max')
                 check_errors_max = errors_max is not None and errors_max > -1
 
                 notifier = Notifier(self.config, prefixes=[self.prefix])
